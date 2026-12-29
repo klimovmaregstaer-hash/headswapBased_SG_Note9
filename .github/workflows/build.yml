@@ -24,14 +24,14 @@ jobs:
               path.write_text(t.replace(old, new), encoding='utf-8')
 
           v = pkg / 'VideoSource.kt'
-          sub(v, '    @Volatile var framesRendered = 0L', '''    companion object {
-                  /** Не null = вместо заглушки на магнитолу идёт экран телефона. */
-                  @Volatile var projection: android.media.projection.MediaProjection? = null
-              }
-
-              private var mirror: android.hardware.display.VirtualDisplay? = null
+          sub(v, '    @Volatile var framesRendered = 0L', '''    private var mirror: android.hardware.display.VirtualDisplay? = null
 
               @Volatile var framesRendered = 0L''')
+          sub(v, '    companion object {\n', '''    companion object {
+                  /** Не null = вместо заглушки на магнитолу идёт экран телефона. */
+                  @Volatile var projection: android.media.projection.MediaProjection? = null
+
+          ''')
           sub(v, '        renderThread = Thread({ renderLoop() }, "video-render").also { it.start() }',
           '''        val p = projection
                   if (p != null) {
